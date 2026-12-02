@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Movie Tickets - Movie World</title>
+
+    <link rel="stylesheet" href="../css/booking.css">
+</head>
+
+<body>
+    <header>
+    <h1>🎬 Movie World</h1>
+
+    <nav>
+        <a href="../html/index.html">Home</a>
+        <a href="../html/booking.html">Booking</a>
+        <a href="../html/about.html">About Us</a>
+    </nav>
+    </header>
+
+    <section class="booking-section">
+
+        <h2>Book Your Movie Tickets</h2>
+        <p class="subtitle">Choose your movie, show time and seats</p>
+
+        <div class="booking-container">
+
+            <form id="booking-form">
+
+                <label for="movie">Select Movie</label>
+                <select id="movie" required>
+                    <option value="">-- Select Movie --</option>
+                    <option value="Avengers: Endgame">Avengers: Endgame</option>
+                    <option value="Avatar: The Way of Water">Avatar: The Way of Water</option>
+                    <option value="Spider-Man: No Way Home">Spider-Man: No Way Home</option>
+                    <option value="The Dark Knight">The Dark Knight</option>
+                    <option value="Titanic">Titanic</option>
+                    <option value="Jurassic World">Jurassic World</option>
+                    <option value="Jawan">Jawan</option>
+                    <option value="Chhaava">Chhaava</option>
+                    <option value="3 Idiots">3 Idiots</option>
+                    <option value="Dangal">Dangal</option>
+                </select>
+
+
+                <label for="booking-date">Select Date</label>
+                <input type="date" id="booking-date" required>
+
+
+                <label for="show-time">Select Show Time</label>
+                <select id="show-time" required>
+                    <option value="">-- Select Show Time --</option>
+                    <option value="09:00 AM">09:00 AM</option>
+                    <option value="12:00 PM">12:00 PM</option>
+                    <option value="03:00 PM">03:00 PM</option>
+                    <option value="06:00 PM">06:00 PM</option>
+                    <option value="09:00 PM">09:00 PM</option>
+                </select>
+
+
+                <label for="seat-type">Select Seat Type</label>
+                <select id="seat-type" required>
+                    <option value="">-- Select Seat Type --</option>
+                    <option value="Standard">Standard - ₹180 per ticket</option>
+                    <option value="Premium">Premium - ₹250 per ticket</option>
+                    <option value="Recliner">Recliner - ₹350 per ticket</option>
+                </select>
+
+
+                <label for="ticket-quantity">Number of Tickets</label>
+                <input
+                    type="number"
+                    id="ticket-quantity"
+                    min="1"
+                    max="10"
+                    value="1"
+                    required
+                >
+
+
+                <div class="price-box">
+
+                    <h3>Booking Price Details</h3>
+
+                    <p>
+                        Ticket Price:
+                        <span id="ticket-price">₹0</span>
+                    </p>
+
+                    <p>
+                        Number of Tickets:
+                        <span id="ticket-count">1</span>
+                    </p>
+
+                    <p>
+                        Convenience Fee:
+                        <span id="convenience-fee">₹0</span>
+                    </p>
+
+                    <h2>
+                        Total Amount:
+                        <span id="total-price">₹0</span>
+                    </h2>
+
+                </div>
+
+
+                <h3 class="customer-heading">Customer Details</h3>
+
+                <label for="customer-name">Your Name</label>
+                <input
+                    type="text"
+                    id="customer-name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+
+                <label for="customer-phone">Mobile Number</label>
+                <input
+                    type="tel"
+                    id="customer-phone"
+                    placeholder="Enter 10 digit mobile number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required
+                >
+
+
+                <button type="submit" class="book-btn">
+                    Confirm Booking
+                </button>
+
+            </form>
+
+
+            <div id="booking-result" class="booking-result" hidden>
+                <h2>Booking Confirmed!</h2>
+
+                <p id="confirmation-details"></p>
+
+                <button type="button" id="print-btn">
+                    Print Booking
+                </button>
+
+                <a href="../html/index.html" class="home-btn">
+                    Back To Home
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+        <p>© 2026 Movie World | All Rights Reserved</p>
+    </footer>
+
+    <script src="../javascript/booking.js"></script>
+
+</body>
+</html>
