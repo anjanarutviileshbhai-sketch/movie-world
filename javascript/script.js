@@ -8,7 +8,7 @@ const movies = [
         genre: "Action, Adventure, Sci-Fi",
         director: "Anthony Russo, Joe Russo",
         duration: "3 Hours 1 Minute",
-        poster: "../assets/avengers.jpg",
+        poster: "assets/avengers.jpg",
         description: "The Avengers assemble once again to reverse the damage caused by Thanos and save the universe."
     },
 
@@ -20,7 +20,7 @@ const movies = [
         genre: "Sci-Fi, Adventure",
         director: "James Cameron",
         duration: "3 Hours 12 Minutes",
-        poster: "../assets/avatar.jpeg",
+        poster: "assets/avatar.jpeg",
         description: "Jake Sully and Neytiri protect their family while exploring the oceans of Pandora."
     },
 
@@ -32,7 +32,7 @@ const movies = [
         genre: "Action, Adventure",
         director: "Jon Watts",
         duration: "2 Hours 28 Minutes",
-        poster: "../assets/spider man.jpeg",
+        poster: "assets/spider man.jpeg",
         description: "Peter Parker asks Doctor Strange for help, but a spell creates unexpected problems."
     },
 
@@ -44,7 +44,7 @@ const movies = [
         genre: "Action, Crime, Drama",
         director: "Christopher Nolan",
         duration: "2 Hours 32 Minutes",
-        poster: "../assets/the dark knight.jpeg",
+        poster: "assets/the dark knight.jpeg",
         description: "Batman faces the Joker, a criminal mastermind who creates chaos in Gotham City."
     },
 
@@ -56,7 +56,7 @@ const movies = [
         genre: "Romance, Drama",
         director: "James Cameron",
         duration: "3 Hours 14 Minutes",
-        poster: "../assets/titanic.jpeg",
+        poster: "assets/titanic.jpeg",
         description: "A romantic story of Jack and Rose aboard the legendary Titanic ship."
     },
 
@@ -68,7 +68,7 @@ const movies = [
         genre: "Action, Adventure",
         director: "Colin Trevorrow",
         duration: "2 Hours 4 Minutes",
-        poster: "../assets/jurrasic world.jpeg",
+        poster: "assets/jurrasic world.jpeg",
         description: "A dinosaur theme park faces disaster when a genetically modified dinosaur escapes."
     },
 
@@ -80,7 +80,7 @@ const movies = [
         genre: "Action, Thriller",
         director: "Atlee",
         duration: "2 Hours 49 Minutes",
-        poster: "../assets/jawan.jpeg",
+        poster: "assets/jawan.jpeg",
         description: "A man takes on a mission to fight corruption and bring justice to society."
     },
 
@@ -92,7 +92,7 @@ const movies = [
         genre: "Historical, Action, Drama",
         director: "Laxman Utekar",
         duration: "2 Hours 41 Minutes",
-        poster: "../assets/chhava.jpeg",
+        poster: "assets/chhava.jpeg",
         description: "A historical drama based on the life of Chhatrapati Sambhaji Maharaj."
     },
 
@@ -104,7 +104,7 @@ const movies = [
         genre: "Comedy, Drama",
         director: "Rajkumar Hirani",
         duration: "2 Hours 50 Minutes",
-        poster: "../assets/3 idiots.jpeg",
+        poster: "assets/3 idiots.jpeg",
         description: "Three engineering students discover friendship, love and the true meaning of success."
     },
 
@@ -116,7 +116,7 @@ const movies = [
         genre: "Sports, Biography, Drama",
         director: "Nitesh Tiwari",
         duration: "2 Hours 41 Minutes",
-        poster: "../assets/Dangal.jpeg",
+        poster: "assets/Dangal.jpeg",
         description: "A former wrestler trains his daughters to become world-class wrestling champions."
     }
 
@@ -139,13 +139,14 @@ function showMovies(movieData) {
     }
 
     movieData.forEach(movie => {
+        const posterSource = movie.poster;
 
         movieList.innerHTML += `
             <div class="movie-card">
 
-                <a href="movie.html?id=${movie.id}">
+                <a href="./html/movie.html?id=${movie.id}">
                     <img
-                        src="${movie.poster}"
+                        src="${posterSource}"
                         alt="${movie.name}"
                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
                     >
@@ -158,7 +159,7 @@ function showMovies(movieData) {
 
                 <p>${movie.year} | ⭐ ${movie.rating}</p>
 
-                <a href="movie.html?id=${movie.id}" class="btn">
+                <a href="./html/movie.html?id=${movie.id}" class="btn">
                     View Details
                 </a>
 
@@ -214,11 +215,12 @@ if (details) {
     if (movie) {
 
         document.title = movie.name + " - Movie World";
+        const posterSource = "../" + movie.poster;
 
         details.innerHTML = `
 
             <img
-                src="${movie.poster}"
+                src="${posterSource}"
                 alt="${movie.name}"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
             >
@@ -245,8 +247,8 @@ if (details) {
 
                 <p>${movie.description}</p>
 
-                <a href="booking.html?id=${movie.id}" class="btn">
-                    Back To Home
+                <a href="./booking.html?id=${movie.id}" class="btn">
+                    Book Tickets
                 </a>
 
             </div>
@@ -257,7 +259,7 @@ if (details) {
         details.innerHTML = `
             <div class="detail-info">
                 <h1>Movie Not Found!</h1>
-                <a href="index.html" class="btn">Back To Home</a>
+                <a href="../index.html" class="btn">Back To Home</a>
             </div>
         `;
 

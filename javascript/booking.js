@@ -46,6 +46,13 @@ const bookingResult = document.getElementById("booking-result");
 const confirmationDetails = document.getElementById("confirmation-details");
 const printButton = document.getElementById("print-btn");
 
+if (!movieSelect || !dateInput || !timeSelect || !seatSelect ||
+    !quantityInput || !ticketPriceText || !ticketCountText ||
+    !feeText || !totalPriceText || !bookingForm ||
+    !bookingResult || !confirmationDetails || !printButton) {
+    throw new Error("Booking page elements are missing.");
+}
+
 
 /* SET MINIMUM BOOKING DATE AS TODAY */
 
@@ -93,6 +100,7 @@ function calculatePrice() {
     if (quantity > 10) {
         quantity = 10;
     }
+    quantityInput.value = quantity;
 
     const price = seatPrices[selectedSeat] || 0;
 
@@ -155,8 +163,18 @@ bookingForm.addEventListener("submit", function(event) {
         return;
     }
 
+    if (date < todayDate) {
+        alert("Please select today's date or a future date!");
+        return;
+    }
+
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
         alert("Please select between 1 and 10 tickets!");
+        return;
+    }
+
+    if (customerName.length < 2) {
+        alert("Please enter your full name!");
         return;
     }
 
